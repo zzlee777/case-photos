@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00B050">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Case photos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f4;color:#1b1b1b;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;background:#00B050;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:3}
+header h1{font-size:18px;margin:0;flex:1}.link{background:none;border:0;color:inherit;font:inherit;padding:6px 0}
+h1{font-size:22px}.pad{padding:14px}.center{text-align:center;padding-top:20vh}
+.bar{padding:8px 14px;font-size:14px}.bar.ok{background:#e6f6ec;color:#05622f}.bar.busy{background:#fff6d6}.bar.warn{background:#fde2e1;color:#8a1c14}.bar button{margin-left:6px}
+.big{display:block;width:100%;text-align:center;background:#00B050;color:#fff;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:600;margin:12px 0;cursor:pointer}
+.big.cam{padding:28px;font-size:22px}.big.alt{background:#fff;color:#05622f;border:2px solid #00B050}
+.row{display:block;width:100%;text-align:left;background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:8px;font:inherit}
+.row b,.row span,.row em{display:block}.row em{font-size:13px;color:#666;font-style:normal}
+.muted{color:#666}.small{font-size:13px}.card{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px}.warnt{color:#8a1c14;font-size:13px;margin-top:4px}
+label{display:block;margin:10px 0;font-weight:600}label input{display:block;width:100%;font-size:18px;padding:10px;margin-top:4px;border:1px solid #bbb;border-radius:8px}
+.sticky{position:sticky;top:52px;background:#f4f5f4;padding:8px 14px;z-index:2}.sticky input{width:100%;font-size:18px;padding:10px;border:1px solid #bbb;border-radius:8px}
+.grp{padding:10px 14px 4px;font-size:13px;color:#555;font-weight:600}
+.case{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center;width:100%;background:#fff;border:0;border-bottom:1px solid #eee;padding:14px;font:inherit;text-align:left}
+.case b{font-size:17px}.case span{font-size:13px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.case i{font-style:normal;font-size:14px;color:#05622f}.case.has{background:#f2fbf5}
+.title{font-size:17px;font-weight:600;margin:0 0 4px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.th{position:relative}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#ddd}
+.th span{position:absolute;right:4px;bottom:4px;background:#fff6d6;border-radius:10px;padding:0 6px;font-size:12px}.th.up span{background:#e6f6ec;color:#05622f}
+.case i small.onp{display:block;font-size:11px;color:#8a5a00}
+details{margin-top:14px;background:#fff;border-radius:10px;padding:10px}ul{padding-left:18px;font-size:14px}
+.nav{display:flex;justify-content:space-between;margin-top:18px}.nav button{background:#fff;border:1px solid #bbb;border-radius:10px;padding:12px 18px;font:inherit}
+#msg{position:fixed;left:10px;right:10px;bottom:20px;background:#333;color:#fff;padding:12px;border-radius:10px;z-index:9}
+#busy{position:fixed;inset:0;background:#0006;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:9}#busy[hidden],#msg[hidden],input[hidden]{display:none!important}
+</style></head><body>
+<div id="app"></div>
+<input id="camIn" type="file" accept="image/*" capture="environment" hidden>
+<input id="galIn" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<input id="plIn" type="file" accept="application/pdf,.pdf" multiple hidden><div id="msg" hidden></div><div id="busy" hidden>Reading packing list…</div>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
