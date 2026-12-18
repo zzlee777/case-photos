@@ -16,4 +16,7 @@ window.CASE_CONFIG = {
   // Long edge in pixels (2560 is clear enough to read labels and see damage). 0 = upload the original photo.
   photoMaxSide: 2560,
   photoQuality: 0.85,
+
+  // Print the date and time the photo was taken in the bottom-right corner (true / false).
+  photoTimestamp: true,
 };
